@@ -224,7 +224,8 @@ public:
 
 	void set_reverb_uniformity(float p_uniformity);
 	float get_reverb_uniformity() const;
-
+	void add_collision_exception_with(RequiredParam<Node> p_body);
+	void remove_collision_exception_with(RequiredParam<Node> p_body);
 	Area3D();
 	~Area3D();
 };

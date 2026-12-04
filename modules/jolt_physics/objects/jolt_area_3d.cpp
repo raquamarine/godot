@@ -441,7 +441,7 @@ void JoltArea3D::set_monitorable(bool p_monitorable) {
 }
 
 bool JoltArea3D::can_monitor(const JoltBody3D &p_other) const {
-	return is_monitoring_bodies() && (collision_mask & p_other.get_collision_layer()) != 0;
+	return is_monitoring_bodies() && (collision_mask & p_other.get_collision_layer()) != 0 && !p_other.has_collision_exception(get_rid());
 }
 
 bool JoltArea3D::can_monitor(const JoltSoftBody3D &p_other) const {

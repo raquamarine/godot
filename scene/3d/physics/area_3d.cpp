@@ -35,7 +35,21 @@
 #include "core/object/class_db.h"
 #include "servers/audio/audio_server.h"
 #include "servers/physics_3d/physics_server_3d.h"
+#include "scene/3d/physics/physics_body_3d.h"
 
+void Area3D::add_collision_exception_with(RequiredParam<Node> p_body) {
+	EXTRACT_PARAM_OR_FAIL(node, p_body);
+	PhysicsBody3D *body = Object::cast_to<PhysicsBody3D>(node);
+	ERR_FAIL_NULL_MSG(body, "Area3D collision exceptions only work with PhysicsBody3D.");
+	PhysicsServer3D::get_singleton()->body_add_collision_exception(body->get_rid(), get_rid());
+}
+
+void Area3D::remove_collision_exception_with(RequiredParam<Node> p_body) {
+	EXTRACT_PARAM_OR_FAIL(node, p_body);
+	PhysicsBody3D *body = Object::cast_to<PhysicsBody3D>(node);
+	ERR_FAIL_NULL_MSG(body, "Area3D collision exceptions only work with PhysicsBody3D.");
+	PhysicsServer3D::get_singleton()->body_remove_collision_exception(body->get_rid(), get_rid());
+}
 void Area3D::set_gravity_space_override_mode(SpaceOverride p_mode) {
 	gravity_space_override = p_mode;
 	PhysicsServer3D::get_singleton()->area_set_param(get_rid(), PS3DE::AREA_PARAM_GRAVITY_OVERRIDE_MODE, p_mode);
@@ -678,6 +692,9 @@ void Area3D::_validate_property(PropertyInfo &p_property) const {
 }
 
 void Area3D::_bind_methods() {
+	ClassDB::bind_method(D_METHOD("add_collision_exception_with", "body"), &Area3D::add_collision_exception_with);
+	ClassDB::bind_method(D_METHOD("remove_collision_exception_with", "body"), &Area3D::remove_collision_exception_with);
+
 	ClassDB::bind_method(D_METHOD("set_gravity_space_override_mode", "space_override_mode"), &Area3D::set_gravity_space_override_mode);
 	ClassDB::bind_method(D_METHOD("get_gravity_space_override_mode"), &Area3D::get_gravity_space_override_mode);
 
